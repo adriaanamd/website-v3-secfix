@@ -1,42 +1,60 @@
-import { Button } from "./ui/button";
-import { YOUTUBE_FEATURED_VIDEO_URL, YOUTUBE_CHANNEL_URL } from '@/constants/socials';
+import { ArrowUpRight } from "lucide-react";
+import { YOUTUBE_FEATURED_VIDEO_URL, YOUTUBE_CHANNEL_URL } from "@/constants/socials";
 
 const YoutubeSection = () => {
-    return (
-        <section id="youtube" className="py-16 px-4 bg-secondary/30 relative overflow-hidden">
-            <div className="fog-overlay absolute inset-0 z-0" />
-            <div className="container mx-auto text-center relative z-10">
-                <h2 className="text-3xl font-bold mb-8">Featured Video</h2>
-                <div className="flex flex-col items-center gap-8">
-                    <div className="w-full max-w-4xl aspect-video rounded-xl overflow-hidden shadow-2xl">
-                        <iframe
-                            width="100%"
-                            height="100%"
-                            src={YOUTUBE_FEATURED_VIDEO_URL}
-                            title="YouTube video player"
-                            frameBorder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            allowFullScreen
-                            className="w-full h-full"
-                        ></iframe>
-                    </div>
-                    <Button
-                        size="lg"
-                        className="text-lg px-8"
-                        asChild
-                    >
-                        <a
-                            href={YOUTUBE_CHANNEL_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            View Channel
-                        </a>
-                    </Button>
-                </div>
+  return (
+    <section
+      id="youtube"
+      aria-labelledby="youtube-heading"
+      className="bg-surface-page border-b-2 border-ink-border py-16 md:py-24"
+    >
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-8">
+            <div className="ledger-panel overflow-hidden">
+              <div className="aspect-video bg-surface-sunken">
+                <iframe
+                  width="100%"
+                  height="100%"
+                  src={YOUTUBE_FEATURED_VIDEO_URL}
+                  title="War of Dots Gameplay & Development Showcase"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  loading="lazy"
+                  className="w-full h-full border-0 block"
+                />
+              </div>
             </div>
-        </section>
-    );
+          </div>
+
+          <div className="lg:col-span-4 space-y-5">
+            <h2
+              id="youtube-heading"
+              className="font-display font-bold text-3xl sm:text-4xl tracking-tight text-ink leading-[1.08] uppercase text-balance"
+            >
+              Watch a full match unfold
+            </h2>
+            <p className="text-base text-ink-muted leading-relaxed max-w-[42ch]">
+              Check out gameplay devlogs, engine updates, and match highlights on TeaAndPython&apos;s
+              YouTube channel.
+            </p>
+
+            <div className="pt-1">
+              <a
+                href={YOUTUBE_CHANNEL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-command-paper"
+              >
+                <span>@TeaAndPython on YouTube</span>
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default YoutubeSection;
