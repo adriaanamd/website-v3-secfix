@@ -1,0 +1,39 @@
+/* Metric-matched fallback faces for this design system. Each gives a
+   system font the web face's width and height, so text keeps its size
+   and line breaks while the face loads. This file does not load the
+   faces; load them one of two ways, each together with this file, and
+   link both before tokens.css. Edit neither file.
+   1. From Google Fonts: add to the page head
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Manrope:wght@200..800&family=JetBrains+Mono:wght@100..800&display=swap">
+   2. Self-hosted: link fonts-self-host.css and put the files it names
+      in a fonts/ folder beside it.
+   Every face is under the SIL Open Font License 1.1. */
+
+@font-face {
+  font-family: "Space Grotesk Fallback";
+  src: local("Arial"), local("Helvetica"), local("Liberation Sans");
+  size-adjust: 111.34%;
+  ascent-override: 88.38%;
+  descent-override: 26.23%;
+  line-gap-override: 0.00%;
+}
+
+@font-face {
+  font-family: "Manrope Fallback";
+  src: local("Arial"), local("Helvetica"), local("Liberation Sans");
+  size-adjust: 100.59%;
+  ascent-override: 105.98%;
+  descent-override: 29.82%;
+  line-gap-override: 0.00%;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Fallback";
+  src: local("Courier New"), local("Courier"), local("Liberation Mono");
+  size-adjust: 99.98%;
+  ascent-override: 102.02%;
+  descent-override: 30.00%;
+  line-gap-override: 0.00%;
+}
