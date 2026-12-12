@@ -1,104 +1,124 @@
-import { useEffect, useState } from 'react';
-import { cn } from '@/lib/utils';
-import redDot from '@/assets/red-dot.png';
-import blueDot from '@/assets/blue-dot.png';
+import { useEffect, useState } from "react";
+import redDot from "@/assets/red-dot.png";
+import blueDot from "@/assets/blue-dot.png";
+import oliveHaze from "@/assets/screenshots/olive-haze.png";
 
 interface LoadingScreenProps {
-    onComplete: () => void;
+  onComplete: () => void;
 }
 
 const LoadingScreen = ({ onComplete }: LoadingScreenProps) => {
-    const [progress, setProgress] = useState(0);
-    const [isExiting, setIsExiting] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [isExiting, setIsExiting] = useState(false);
 
-    useEffect(() => {
-        const timer = setInterval(() => {
-            setProgress((prev) => {
-                if (prev >= 100) {
-                    clearInterval(timer);
-                    setTimeout(() => {
-                        setIsExiting(true);
-                        setTimeout(onComplete, 800); // Wait for exit animation
-                    }, 500);
-                    return 100;
-                }
-                // Random progress increments for "hacking/loading" feel
-                return Math.min(prev + Math.random() * 15, 100);
-            });
-        }, 150);
+  useEffect(() => {
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        return () => clearInterval(timer);
-    }, [onComplete]);
+    if (prefersReducedMotion) {
+      setProgress(100);
+      const quickDone = setTimeout(onComplete, 200);
+      return () => clearTimeout(quickDone);
+    }
 
-    return (
-        <div
-            className={cn(
-                "fixed inset-0 z-[100] bg-background flex flex-col items-center justify-center overflow-hidden transition-opacity duration-700",
-                isExiting ? "opacity-0 pointer-events-none" : "opacity-100"
-            )}
-        >
-            {/* Background Grid/Effects */}
-            <div className="absolute inset-0 bg-[linear-gradient(rgba(0,255,0,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,255,0,0.03)_1px,transparent_1px)] bg-[size:40px_40px]" />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.8)_100%)]" />
+    let exitTimer: ReturnType<typeof setTimeout> | undefined;
+    let doneTimer: ReturnType<typeof setTimeout> | undefined;
 
-            <div className="relative z-10 flex flex-col items-center gap-12 max-w-md w-full px-6">
+    const timer = setInterval(() => {
+      setProgress((prev) => {
+        if (prev >= 100) {
+          clearInterval(timer);
+          exitTimer = setTimeout(() => {
+            setIsExiting(true);
+            doneTimer = setTimeout(onComplete, 300);
+          }, 180);
+          return 100;
+        }
+        return Math.min(prev + 14 + Math.random() * 14, 100);
+      });
+    }, 85);
 
-                {/* Animated Dots Conflict */}
-                <div className="relative w-32 h-32 flex items-center justify-center">
-                    <div className="absolute inset-0 border border-war-gold/20 rounded-full animate-[spin_4s_linear_infinite]" />
-                    <div className="absolute inset-2 border border-dashed border-war-gold/10 rounded-full animate-[spin_8s_linear_infinite_reverse]" />
+    return () => {
+      clearInterval(timer);
+      if (exitTimer) clearTimeout(exitTimer);
+      if (doneTimer) clearTimeout(doneTimer);
+    };
+  }, [onComplete]);
 
-                    <div className="relative w-full h-full animate-[spin_3s_linear_infinite]">
-                        <img
-                            src={blueDot}
-                            alt="Blue"
-                            className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 drop-shadow-[0_0_10px_rgba(50,100,200,0.8)]"
-                        />
-                        <img
-                            src={redDot}
-                            alt="Red"
-                            className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-8 h-8 drop-shadow-[0_0_10px_rgba(200,50,50,0.8)]"
-                        />
-                    </div>
+  const handleSkip = () => {
+    setIsExiting(true);
+    setTimeout(onComplete, 150);
+  };
 
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-war-gold font-military text-2xl tracking-widest animate-pulse">
-                        VS
-                    </div>
-                </div>
+  return (
+    <div
+      role="status"
+      aria-label="Loading War of Dots"
+      className={`fixed inset-0 z-[100] bg-surface-page flex flex-col items-center justify-center px-6 transition-opacity duration-200 overflow-hidden ${
+        isExiting ? "opacity-0 pointer-events-none" : "opacity-100"
+      }`}
+    >
+      {/* Actual in-game olive battlefield gradient backdrop */}
+      <img
+        src={oliveHaze}
+        alt=""
+        aria-hidden="true"
+        width={32}
+        height={18}
+        className="absolute inset-0 w-full h-full object-cover opacity-30 pointer-events-none"
+      />
 
-                {/* Text and Progress */}
-                <div className="w-full space-y-4 text-center">
-                    <h2 className="text-2xl md:text-3xl font-military text-foreground tracking-[0.2em] uppercase">
-                        Initializing Battlefield
-                    </h2>
+      <div className="relative z-10 ledger-panel p-7 sm:p-8 max-w-sm w-full flex flex-col items-center gap-6">
+        {/* Blue vs Red front clash */}
+        <div className="w-full space-y-2">
+          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider">
+            <span className="text-faction-blue">Blue</span>
+            <span className="font-display text-sm text-ink-paper">War of Dots</span>
+            <span className="text-faction-red">Red</span>
+          </div>
 
-                    <div className="flex items-center gap-4 text-sm font-mono text-muted-foreground/80 justify-center h-6">
-                        <span className="typing-text">
-                            {progress < 30 ? "Establishing Secure Connection..." :
-                                progress < 60 ? "Loading Tactical Assets..." :
-                                    progress < 90 ? "Syncing Global Intel..." :
-                                        "System Ready."}
-                        </span>
-                    </div>
-
-                    {/* Custom Progress Bar */}
-                    <div className="h-2 w-full bg-secondary/50 rounded-full overflow-hidden border border-white/5 relative">
-                        <div
-                            className="h-full bg-gradient-to-r from-war-gold via-yellow-500 to-war-gold transition-all duration-200 ease-out relative"
-                            style={{ width: `${progress}%` }}
-                        >
-                            <div className="absolute right-0 top-0 bottom-0 w-full animate-[shimmer_1s_infinite] bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12" />
-                        </div>
-                    </div>
-
-                    <div className="flex justify-between text-xs text-war-gold/60 font-mono">
-                        <span>SYS.VER.2.0.4</span>
-                        <span>{Math.round(progress)}%</span>
-                    </div>
-                </div>
-            </div>
+          <div className="relative h-3 w-full bg-surface-paper-muted border-2 border-ink-border overflow-hidden flex">
+            <div
+              className="h-full bg-faction-blue transition-[width] duration-150 ease-out"
+              style={{ width: `${Math.round(progress / 2)}%` }}
+            />
+            <div className="flex-1" />
+            <div
+              className="h-full bg-faction-red transition-[width] duration-150 ease-out"
+              style={{ width: `${Math.round(progress / 2)}%` }}
+            />
+          </div>
         </div>
-    );
+
+        <div className="flex items-center justify-center gap-5 py-1">
+          <img src={blueDot} alt="" width={200} height={200} aria-hidden="true" className="w-8 h-8" />
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <polygon
+              points="12,2 14.9,8.3 21.8,9.1 16.7,13.9 18.1,20.7 12,17.3 5.9,20.7 7.3,13.9 2.2,9.1 9.1,8.3"
+              fill="#F5D90A"
+              stroke="#0C0E0C"
+              strokeWidth="1.5"
+            />
+          </svg>
+          <img src={redDot} alt="" width={200} height={200} aria-hidden="true" className="w-8 h-8" />
+        </div>
+
+        <div className="w-full flex items-center justify-between text-xs font-semibold text-ink-paper-muted tabular-nums border-t border-ink-border/20 pt-3">
+          <span>{progress < 100 ? "Loading theater..." : "Ready"}</span>
+          <span>{Math.round(progress)}%</span>
+        </div>
+
+        <button
+          type="button"
+          onClick={handleSkip}
+          className="text-xs font-bold uppercase tracking-wider text-ink-paper-muted hover:text-ink-paper underline underline-offset-4 py-1 px-2 min-h-[44px]"
+        >
+          Skip
+        </button>
+      </div>
+    </div>
+  );
 };
 
 export default LoadingScreen;
