@@ -1,54 +1,94 @@
-import creatorProfile from '@/assets/creator-profile.png';
-import { YOUTUBE_CHANNEL_URL } from '@/constants/socials';
+import { ArrowUpRight } from "lucide-react";
+import creatorProfile from "@/assets/creator-profile.png";
+import { BUY_ME_COFFEE_URL, YOUTUBE_CHANNEL_URL, STEAM_URL } from "@/constants/socials";
 
 const CreatorSection = () => {
   return (
-    <section id="creator" className="py-20 px-4 bg-background relative overflow-hidden">
-      {/* Subtle background pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,_var(--tw-gradient-stops))] from-primary/20 to-transparent" />
-      </div>
+    <section
+      id="creator"
+      aria-labelledby="creator-heading"
+      className="bg-surface-page border-b-2 border-ink-border py-16 md:py-24"
+    >
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          {/* Developer panel */}
+          <div className="lg:col-span-7 ledger-panel p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-start">
+            <img
+              src={creatorProfile}
+              alt="TeaAndPython avatar"
+              width={599}
+              height={599}
+              loading="lazy"
+              className="w-24 h-24 sm:w-28 sm:h-28 rounded-sm object-cover border-2 border-ink-border shrink-0"
+            />
 
-      <div className="max-w-4xl mx-auto relative z-10">
-        <h2 className="font-military text-3xl sm:text-4xl md:text-5xl text-center text-gradient-gold mb-12">
-          THE CREATOR
-        </h2>
+            <div className="space-y-4">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-ink-paper-muted">
+                  Created by
+                </p>
+                <h2
+                  id="creator-heading"
+                  className="font-display font-bold text-2xl sm:text-3xl text-ink-paper uppercase mt-0.5"
+                >
+                  TeaAndPython
+                </h2>
+              </div>
 
-        <div className="flex flex-col md:flex-row items-center gap-8 bg-card/50 backdrop-blur-sm rounded-lg p-8 border border-border/50">
-          {/* Creator Image */}
-          <div className="relative shrink-0">
-            <div className="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-primary/50 shadow-lg shadow-primary/20">
-              <img
-                src={creatorProfile}
-                alt="TeaAndPython - Creator of War of Dots"
-                className="w-full h-full object-cover"
-              />
+              <p className="text-base text-ink-paper-muted leading-relaxed max-w-[46ch]">
+                Solo developer behind War of Dots, focused on fast military strategy, live market
+                mechanics, and open map &amp; skin modding for the community.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-4 pt-1">
+                <a
+                  href={YOUTUBE_CHANNEL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-command-paper !min-h-[40px] !py-2 !px-4 text-xs"
+                >
+                  <span>YouTube</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+                <a
+                  href={STEAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-bold text-ink-paper hover:text-brand-fill underline underline-offset-4 py-2"
+                >
+                  Steam Store Page
+                </a>
+              </div>
             </div>
-            <div className="absolute -bottom-2 -right-2 w-8 h-8 bg-war-blood rounded-full border-2 border-background" />
-            <div className="absolute -top-2 -left-2 w-6 h-6 bg-primary rounded-full border-2 border-background" />
           </div>
 
-          {/* Creator Info */}
-          <div className="text-center md:text-left">
-            <h3 className="font-military text-2xl md:text-3xl text-foreground mb-2">
-              TeaAndPython
-            </h3>
-            <p className="text-primary uppercase tracking-widest text-sm mb-4">
-              Game Developer
-            </p>
-            <p className="text-muted-foreground leading-relaxed max-w-lg">
-              The mastermind behind War of Dots. Passionate about creating engaging
-              strategic experiences that challenge players to think tactically and
-              dominate the battlefield.
-            </p>
-            <div className="mt-6 flex gap-4 justify-center md:justify-start">
+          {/* Support panel */}
+          <div
+            id="donate"
+            className="lg:col-span-5 bg-surface-card border-2 border-ink-border rounded-sm p-6 sm:p-8 flex flex-col justify-between gap-6"
+          >
+            <div className="space-y-3">
+              <p className="text-xs font-bold uppercase tracking-wider text-brand-300">
+                Support development
+              </p>
+              <h3 className="font-display font-bold text-2xl text-ink uppercase">
+                Always free to play
+              </h3>
+              <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
+                War of Dots is free on Steam. If you&apos;d like to help cover server costs, maps,
+                and new game modes, you can back TeaAndPython directly.
+              </p>
+            </div>
+
+            <div>
               <a
-                href={YOUTUBE_CHANNEL_URL}
+                href={BUY_ME_COFFEE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-war px-6 py-2 rounded-md text-sm"
+                className="btn-command-primary w-full sm:w-auto"
               >
-                YouTube
+                <span>Support on Buy Me a Coffee</span>
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>
           </div>

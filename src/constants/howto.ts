@@ -9,78 +9,123 @@ import skin2 from '@/assets/skins/skin2.png';
 import skin3 from '@/assets/skins/skin3.png';
 import skin4 from '@/assets/skins/skin4.png';
 
-export const tutorialSections = [
-    {
-        title: 'The Goal',
-        content: 'The goal in this game is to capture the opponent\'s cities and capital which are the yellow dots (or star for the capital) with the colored flag. Cities can be captured by placing your unit on top of them. There can also be up to 4 Players in one game, depending on the gamemode. In that case you must capture and hold all the capitals + 80% of each of the opposing player\'s cities to win!',
-        image: tutorial4,
-    },
-    {
-        title: 'How do I capture cities?',
-        content: 'You have two unit types at your disposal. Light units or infantry, which are the plain-colored circles and heavy units or tanks. Light units are faster and cheaper but heavy units have more health and do more damage. Both unit types have health and morale which impacts how much damage they do. You can see if a unit is low on health if it starts to look like it is breaking apart!',
-        image: tutorial1,
-    },
-    {
-        title: 'Are there other types of units?',
-        content: 'Yes! You can put both light and heavy units in water to transform them into ships. Ships can be used to invade your opponent from the sea and take them by surprise! But you must be careful as it takes time for units to transform into ships and after that, they will slowly start to take damage. Plan your moves carefully!',
-        image: tutorial5,
-    },
-    {
-        title: 'How do I get more units?',
-        content: 'You start with a set amount of units. To get more or to replace your losses, each city generates 5 funds per second. If you have enough funds, you can spend funds to produce more units. However you must be careful, all units cost 1 fund per second to upkeep, except when the unit is standing on top of a city. This means that one city can support 5 active units before you start to lose funds! Protect your cities at all costs!',
-        image: tutorial3,
-    },
-    {
-        title: 'How do I win battles?',
-        content: 'To win battles, you need to get the upperhand over your opponent and capture their cities. Try to bait your opponent into traps, encircle their units, use the numbers advantage to gang up on isolated units and build up a strong economy to supply your front lines!',
-        image: tutorial2,
-    },
+export interface ManualStep {
+  title: string;
+  content: string;
+  image: string;
+  width: number;
+  height: number;
+}
+
+export const tutorialSections: ManualStep[] = [
+  {
+    title: 'The Goal',
+    content:
+      "Capture your opponent's cities (yellow dots) and capital (yellow star with a colored flag) by positioning your units directly on top of them. Matches support up to 4 players depending on the mode—to win, hold every enemy capital plus 80% of each opponent's cities.",
+    image: tutorial4,
+    width: 530,
+    height: 587,
+  },
+  {
+    title: 'Light Infantry vs. Heavy Tanks',
+    content:
+      'You command two ground unit classes: plain-colored Light Infantry (faster and cheaper) and Heavy Tanks marked with an oval tread ring (higher health and damage). Both track health and morale, which directly affect combat damage. Units low on health visibly fracture before breaking.',
+    image: tutorial1,
+    width: 879,
+    height: 563,
+  },
+  {
+    title: 'Amphibious Naval Crossings',
+    content:
+      'Move infantry or tanks into water to transform them into ships and launch sea invasions behind enemy lines. Transformation takes time, and once at sea, ships steadily lose health over time—plan the landing before your fleet erodes.',
+    image: tutorial5,
+    width: 1145,
+    height: 515,
+  },
+  {
+    title: 'Economy & Unit Upkeep',
+    content:
+      'Every city generates 5 funds per second. Spending funds deploys new units, and every active unit costs 1 fund per second in upkeep—except units standing directly on top of a friendly city. One city cleanly sustains five active field units.',
+    image: tutorial3,
+    width: 426,
+    height: 359,
+  },
+  {
+    title: 'Winning Battles',
+    content:
+      'Avoid head-on meatgrinders when outnumbered. Bait enemy squads into bad terrain, encircle isolated units, concentrate numbers on weak flanks, and protect your high-income cities so your frontline never stalls.',
+    image: tutorial2,
+    width: 633,
+    height: 586,
+  },
 ];
 
-// maps maps maps
-export const customizationSections = [
-    {
-        title: 'Create your own maps',
-        content: 'Bring your imagination to life by customizing your own maps. You can create entirely new battlegrounds from scratch or fine-tune existing ones to better match your strategy or scenario. The map editor is easily accessible from the top-right corner, giving you full control over layout, balance, and overall gameplay flow.',
-        image: tutorial1,
-    },
-    {
-        title: 'Terrain Creation',
-        content: 'Shape the battlefield by adding diverse terrain elements such as mountains, forests, rivers, and plains. Terrain doesn’t just make your map visually appealing—it also influences movement, strategy, and tactical decisions. Use terrain wisely to create natural defenses, choke points, or hidden routes for clever maneuvers.',
-        image: tutorial3,
-    },
-    {
-        title: 'Unit placement',
-        content: 'Populate your map with infantry and armored units to simulate active frontlines, ambushes, or defensive positions. Strategic unit placement allows you to recreate historical battles, design challenging scenarios, or set traps that force your opponent to think carefully before advancing.',
-        image: tutorial5,
-    },
-    {
-        title: 'City placement',
-        content: 'Place cities across your map to represent key urban centers and strategic objectives. Cities generate funds over time, making them valuable assets worth fighting over. They can be captured by your opponent—or reclaimed by you in future matches—adding an extra layer of economic strategy and long-term planning.',
-        image: tutorial4,
-    },
+export const customizationSections: ManualStep[] = [
+  {
+    title: 'Open the Map Editor',
+    content:
+      'Create new battlegrounds from scratch or remix existing layouts to test specific scenarios. The map editor opens directly from the top-right corner of the game menu.',
+    image: tutorial1,
+    width: 879,
+    height: 563,
+  },
+  {
+    title: 'Sculpt Terrain',
+    content:
+      'Paint mountains, forests, rivers, and plains to control movement lanes and sightlines. Choke points and river bridges determine where armies stack and where amphibious raids matter.',
+    image: tutorial3,
+    width: 426,
+    height: 359,
+  },
+  {
+    title: 'Place Starting Units',
+    content:
+      'Populate frontlines with infantry and armored divisions to build custom puzzles, historical recreations, or asymmetric ambush scenarios.',
+    image: tutorial5,
+    width: 1145,
+    height: 515,
+  },
+  {
+    title: 'Position Cities & Capitals',
+    content:
+      'Place cities and capitals to anchor the map economy. Every city you add shifts the 5 funds/sec balance and decides which regions teams fight hardest to control.',
+    image: tutorial4,
+    width: 530,
+    height: 587,
+  },
 ];
 
-// unit skin customization sections
-export const skinCustomizationSections = [
-    {
-        title: 'Base Dot | 100% Health',
-        content: 'Create your base dot (256x256 recommended). Crop it circular, add a ring of 16–18 pixels, and save it. This will be the foundation for all other health states.',
-        image: skin1,
-    },
-    {
-        title: 'Medium Health Orb | 50% Health',
-        content: 'Create the medium (50%) health orb using your previously saved full health orb and a broken dot reference. Clean up any visual artifacts and save as inf2_nameofskin or tank2_nameofskin.',
-        image: skin2,
-    },
-    {
-        title: 'Low Health Orb | 25% Health',
-        content: 'Create the low (25%) health orb using a different broken dot reference. Clean up artifacts and save as inf1_nameofskin or tank1_nameofskin.',
-        image: skin3,
-    },
-    {
-        title: 'Full Health Orb | 100% Health (Resized)',
-        content: 'Resize your full health orb to 200x200 pixels for in-game use. Save as inf_nameofskin or tank_nameofskin.',
-        image: skin4,
-    },
+export const skinCustomizationSections: ManualStep[] = [
+  {
+    title: 'Base Dot (100% Health)',
+    content:
+      'Start with a 256x256 canvas, crop your artwork into a circle, add a 16-18px outer ring, and save it. This full-health dot becomes the template for every damaged variant.',
+    image: skin1,
+    width: 1599,
+    height: 814,
+  },
+  {
+    title: 'Medium Health Orb (50% Health)',
+    content:
+      'Layer the broken-dot reference over your full-health orb to represent half HP. Clean up stray edge artifacts and export as inf2_nameofskin or tank2_nameofskin.',
+    image: skin2,
+    width: 1599,
+    height: 815,
+  },
+  {
+    title: 'Low Health Orb (25% Health)',
+    content:
+      'Apply the heavy-damage broken reference for quarter-health units, clean up artifacts, and save as inf1_nameofskin or tank1_nameofskin.',
+    image: skin3,
+    width: 1599,
+    height: 811,
+  },
+  {
+    title: 'Resize Full Health Orb for In-Game Use',
+    content:
+      'Resize the finished 100% health orb to 200x200 pixels so it matches the game sprite sheet, and save it as inf_nameofskin or tank_nameofskin.',
+    image: skin4,
+    width: 1599,
+    height: 823,
+  },
 ];

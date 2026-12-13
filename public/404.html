@@ -1,506 +1,155 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 - Sector Null | War of Dots</title>
-    <meta name="description"
-        content="The coordinates you entered do not correspond to any sanctioned objective on the tactical grid.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Oswald:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-    <style>
-        :root {
-            /* War Theme - Dark Military */
-            --background: hsl(120 10% 8%);
-            --foreground: hsl(45 20% 90%);
-            --secondary: hsl(120 15% 18%);
-            --muted-foreground: hsl(45 10% 60%);
-            --border: hsl(120 10% 20%);
-            --war-gold: hsl(45 80% 55%);
-            --war-blood: hsl(0 70% 40%);
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0C0E0C" />
+  <title>404 - Page Not Found | War of Dots</title>
+  <meta name="description" content="The requested page on War of Dots could not be found." />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Manrope:wght@400;600;700&display=swap" />
+  <style>
+    :root {
+      --bg-page: #0C0E0C;
+      --paper: #EEF1F4;
+      --paper-muted: #DCE2E8;
+      --ink-paper: #111512;
+      --ink-muted: #434946;
+      --brand-fill: #1E6F38;
+      --brand-hover: #06602A;
+      --border: #0C0E0C;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        body {
-            font-family: 'Oswald', sans-serif;
-            background: var(--background);
-            color: var(--foreground);
-            overflow-x: hidden;
-            min-height: 100vh;
-        }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      background-color: var(--bg-page);
+      color: var(--ink-paper);
+      font-family: "Manrope", system-ui, sans-serif;
+    }
 
-        .font-military {
-            font-family: 'Black Ops One', cursive;
-        }
+    main {
+      max-width: 34rem;
+      width: 100%;
+      background: var(--paper);
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      padding: 2.25rem;
+    }
 
-        /* Main Container */
-        .container {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #D92D20;
+      margin-bottom: 0.75rem;
+    }
 
-        /* Background Effects */
-        .fog-overlay {
-            pointer-events: none;
-            position: absolute;
-            inset: 0;
-            z-index: 0;
-            background: radial-gradient(ellipse at center, transparent 30%, hsl(120 10% 8% / 0.6) 70%, hsl(120 10% 8% / 0.95) 100%);
-        }
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      line-height: 1.1;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
 
-        .grid-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(rgba(0, 255, 0, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 255, 0, 0.03) 1px, transparent 1px);
-            background-size: 40px 40px;
-            pointer-events: none;
-        }
+    p {
+      color: var(--ink-muted);
+      line-height: 1.6;
+      margin-bottom: 1.75rem;
+    }
 
-        /* Content */
-        .content {
-            position: relative;
-            z-index: 10;
-            text-align: center;
-            padding: 1rem;
-            max-width: 42rem;
-            margin: 0 auto;
-            opacity: 0;
-            visibility: hidden;
-        }
+    code {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-paper);
+      background: var(--paper-muted);
+      border: 1px solid var(--border);
+      padding: 0.125rem 0.45rem;
+      border-radius: 2px;
+      word-break: break-all;
+    }
 
-        .content.visible {
-            opacity: 1;
-            visibility: visible;
-            animation: fade-up 0.8s ease-out forwards;
-        }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
 
-        .content.exiting {
-            opacity: 0;
-            transform: translateY(2.5rem) scale(0.95);
-            transition: all 0.5s ease-in-out;
-        }
+    a.btn-primary {
+      display: inline-flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 0.75rem 1.5rem;
+      border-radius: 4px;
+      border: 2px solid var(--border);
+      background: var(--brand-fill);
+      color: #FFFFFF;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 0.875rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
 
-        /* 404 Title */
-        .title-container {
-            position: relative;
-            margin-bottom: 2rem;
-        }
+    a.btn-primary:hover {
+      background: var(--brand-hover);
+    }
 
-        .title-main {
-            font-size: 6rem;
-            font-family: 'Black Ops One', cursive;
-            background: linear-gradient(to bottom, var(--war-gold), hsl(40 70% 45%));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: pulse 2s ease-in-out infinite;
-            letter-spacing: 0.15em;
-            filter: drop-shadow(0 0 10px rgba(234, 179, 8, 0.5));
-        }
+    a.btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 0.75rem 1.375rem;
+      border-radius: 4px;
+      background: var(--paper);
+      border: 2px solid var(--border);
+      color: var(--ink-paper);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 0.875rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
 
-        .title-glitch {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            font-size: 6rem;
-            font-family: 'Black Ops One', cursive;
-            color: rgba(239, 68, 68, 0.2);
-            filter: blur(2px);
-            animation: pulse 3s ease-in-out infinite;
-            pointer-events: none;
-            letter-spacing: 0.15em;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        @media (min-width: 768px) {
-
-            .title-main,
-            .title-glitch {
-                font-size: 8rem;
-            }
-        }
-
-        /* Card */
-        .card {
-            background: hsla(120, 15%, 18%, 0.8);
-            backdrop-filter: blur(4px);
-            padding: 2rem;
-            border-radius: 0.5rem;
-            border: 1px solid hsla(45, 80%, 55%, 0.2);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-        }
-
-        .card-header {
-            margin-bottom: 1.5rem;
-        }
-
-        .card-title {
-            font-size: 1rem;
-            font-family: 'Black Ops One', cursive;
-            color: var(--war-gold);
-            letter-spacing: 0.05em;
-            margin-bottom: 0.5rem;
-            white-space: nowrap;
-        }
-
-        @media (min-width: 480px) {
-            .card-title {
-                font-size: 1.25rem;
-                letter-spacing: 0.1em;
-            }
-        }
-
-        @media (min-width: 768px) {
-            .card-title {
-                font-size: 1.875rem;
-            }
-        }
-
-        .card-subtitle {
-            font-size: 1.25rem;
-            color: hsl(0 80% 80%);
-            font-family: monospace;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-        }
-
-        .card-content {
-            color: var(--muted-foreground);
-            font-size: 1.125rem;
-            text-align: justify;
-            font-family: monospace;
-            border-left: 2px solid hsla(45, 80%, 55%, 0.3);
-            padding-left: 1rem;
-            padding-top: 0.5rem;
-            padding-bottom: 0.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .path-highlight {
-            color: var(--war-gold);
-            background: rgba(0, 0, 0, 0.3);
-            padding: 0.125rem 0.5rem;
-            border-radius: 0.25rem;
-        }
-
-        /* Button */
-        .btn-withdrawal {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.75rem 2rem;
-            font-size: 1.125rem;
-            font-family: 'Black Ops One', cursive;
-            letter-spacing: 0.15em;
-            color: white;
-            background: var(--war-blood);
-            border: 1px solid hsl(0 60% 25%);
-            border-radius: 0.375rem;
-            cursor: pointer;
-            box-shadow: 0 0 15px rgba(220, 38, 38, 0.4);
-            transition: all 0.2s ease;
-            width: 100%;
-        }
-
-        @media (min-width: 768px) {
-            .btn-withdrawal {
-                width: auto;
-            }
-        }
-
-        .btn-withdrawal:hover {
-            background: hsl(0 70% 45%);
-            transform: translateY(-2px);
-            box-shadow: 0 0 25px rgba(220, 38, 38, 0.6);
-        }
-
-        .btn-withdrawal:focus {
-            outline: 2px solid var(--war-gold);
-            outline-offset: 2px;
-        }
-
-        /* Decorative Radar Rings */
-        .radar-ring {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: -1;
-        }
-
-        .radar-ring-outer {
-            width: 150%;
-            height: 150%;
-            border: 1px solid hsla(45, 80%, 55%, 0.05);
-        }
-
-        .radar-ring-inner {
-            width: 100%;
-            height: 100%;
-            border: 1px solid hsla(45, 80%, 55%, 0.1);
-            animation: spin 20s linear infinite;
-        }
-
-        /* Animations */
-        @keyframes fade-up {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes pulse {
-
-            0%,
-            100% {
-                opacity: 1;
-            }
-
-            50% {
-                opacity: 0.8;
-            }
-        }
-
-        @keyframes spin {
-            from {
-                transform: translate(-50%, -50%) rotate(0deg);
-            }
-
-            to {
-                transform: translate(-50%, -50%) rotate(360deg);
-            }
-        }
-
-        /* Loading Screen */
-        .loading-overlay {
-            position: fixed;
-            inset: 0;
-            background: var(--background);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            z-index: 100;
-            opacity: 1;
-            visibility: visible;
-            transition: opacity 0.5s ease, visibility 0.5s ease;
-        }
-
-        .loading-overlay.hidden {
-            opacity: 0;
-            visibility: hidden;
-        }
-
-        .loading-spinner {
-            position: relative;
-            width: 80px;
-            height: 80px;
-            margin-bottom: 1.5rem;
-        }
-
-        .spinner-ring {
-            position: absolute;
-            inset: 0;
-            border: 3px solid transparent;
-            border-top-color: var(--war-gold);
-            border-radius: 50%;
-            animation: spinner-rotate 1s linear infinite;
-        }
-
-        .spinner-ring:nth-child(2) {
-            inset: 8px;
-            border-top-color: var(--war-blood);
-            animation-duration: 0.8s;
-            animation-direction: reverse;
-        }
-
-        .spinner-ring:nth-child(3) {
-            inset: 16px;
-            border-top-color: var(--war-gold);
-            animation-duration: 1.2s;
-        }
-
-        .spinner-dot {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 8px;
-            height: 8px;
-            background: var(--war-gold);
-            border-radius: 50%;
-            animation: pulse 1s ease-in-out infinite;
-        }
-
-        .loading-text {
-            font-family: 'Black Ops One', cursive;
-            color: var(--war-gold);
-            font-size: 1.25rem;
-            letter-spacing: 0.2em;
-            animation: blink 1s step-end infinite;
-        }
-
-        @keyframes spinner-rotate {
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        @keyframes blink {
-
-            0%,
-            100% {
-                opacity: 1;
-            }
-
-            50% {
-                opacity: 0.5;
-            }
-        }
-    </style>
+    a:focus-visible {
+      outline: 3px solid #1E6F38;
+      outline-offset: 2px;
+    }
+  </style>
 </head>
 
 <body>
-    <!-- Loading Overlay -->
-    <div class="loading-overlay" id="loadingOverlay">
-        <div class="loading-spinner">
-            <div class="spinner-ring"></div>
-            <div class="spinner-ring"></div>
-            <div class="spinner-ring"></div>
-            <div class="spinner-dot"></div>
-        </div>
-        <p class="loading-text" id="loadingText">LOADING SECTOR...</p>
+  <main>
+    <p class="eyebrow">404 · Page not found</p>
+    <h1>That page doesn't exist</h1>
+    <p>
+      Nothing is hosted at <code id="pathname">/</code>. Head back to the main page or open the tutorial.
+    </p>
+    <div class="actions">
+      <a class="btn-primary" href="/">Return Home</a>
+      <a class="btn-secondary" href="/tutorial">Open Tutorial</a>
     </div>
-
-    <div class="container">
-        <!-- Background Effects -->
-        <div class="fog-overlay"></div>
-        <div class="grid-overlay"></div>
-
-        <div class="content" id="content">
-            <!-- Glitch/Distortion Effect Container -->
-            <div class="title-container">
-                <h1 class="title-main">404</h1>
-                <div class="title-glitch">404</div>
-            </div>
-
-            <div class="card">
-                <div class="card-header">
-                    <h2 class="card-title">SECTOR NULL // ACCESS DENIED</h2>
-                    <br>
-                    <p class="card-subtitle">// PROTOCOL VIOLATION DETECTED //</p>
-                </div>
-
-                <p class="card-content">
-                    OPERATIVE: The coordinates <span class="path-highlight" id="pathname"></span> do not correspond to
-                    any sanctioned objective on the tactical grid.
-                    <br><br>
-                    Your deviation from the assigned mission parameters has been logged. Persistent unauthorized
-                    reconnaissance in void sectors constitutes a Class-4 infraction.
-                </p>
-
-                <div>
-                    <button class="btn-withdrawal" id="withdrawBtn">
-                        INITIATE TACTICAL WITHDRAWAL
-                    </button>
-                </div>
-            </div>
-
-            <!-- Decorative Radar Rings -->
-            <div class="radar-ring radar-ring-outer"></div>
-            <div class="radar-ring radar-ring-inner"></div>
-        </div>
-    </div>
-
-    <script>
-        // Display the current path
-        document.getElementById('pathname').textContent = window.location.pathname;
-
-        // Log 404 error
-        console.error('404 Error: User attempted to access non-existent route:', window.location.pathname);
-
-        const content = document.getElementById('content');
-        const loadingOverlay = document.getElementById('loadingOverlay');
-        const loadingText = document.getElementById('loadingText');
-
-        // Track when page started loading for minimum display time
-        const loadStartTime = performance.now();
-        const MIN_LOADING_TIME = 500; // Minimum ms to show loading for UX
-
-        // Function to reveal content
-        function revealContent() {
-            const elapsed = performance.now() - loadStartTime;
-            const remainingTime = Math.max(0, MIN_LOADING_TIME - elapsed);
-
-            // Ensure minimum loading time for smooth UX, then reveal
-            setTimeout(function () {
-                loadingOverlay.classList.add('hidden');
-                content.classList.add('visible');
-            }, remainingTime);
-        }
-
-        // Wait for all resources (fonts, images, etc.) to load
-        if (document.fonts && document.fonts.ready) {
-            // Modern browsers: wait for fonts to load
-            Promise.all([
-                document.fonts.ready,
-                new Promise(function (resolve) {
-                    if (document.readyState === 'complete') {
-                        resolve();
-                    } else {
-                        window.addEventListener('load', resolve);
-                    }
-                })
-            ]).then(revealContent);
-        } else {
-            // Fallback for older browsers
-            window.addEventListener('load', revealContent);
-        }
-
-        // Handle withdrawal button click
-        document.getElementById('withdrawBtn').addEventListener('click', function (e) {
-            e.preventDefault();
-
-            // Start exit animation
-            content.classList.remove('visible');
-            content.classList.add('exiting');
-
-            // Show loading overlay after content fades
-            setTimeout(function () {
-                loadingText.textContent = 'INITIATING WITHDRAWAL...';
-                loadingOverlay.classList.remove('hidden');
-            }, 300);
-
-            // Navigate to home after loading animation
-            setTimeout(function () {
-                window.location.href = './';
-            }, 1500);
-        });
-    </script>
+  </main>
+  <script>
+    document.getElementById("pathname").textContent = window.location.pathname;
+  </script>
 </body>
 
 </html>

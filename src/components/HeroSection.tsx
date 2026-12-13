@@ -1,117 +1,123 @@
-import { useState, useEffect } from 'react';
-import worldMap from '@/assets/world-map.png';
-import gameplay1 from '@/assets/gameplay-1.png';
-import gameplay2 from '@/assets/gameplay-2.png';
-import gameplay3 from '@/assets/gameplay-3.png';
-import gameplay4 from '@/assets/gameplay-4.png';
-import gameplay5 from '@/assets/gameplay-5.png';
-import gameplay6 from '@/assets/gameplay-6.png';
-import redDot from '@/assets/red-dot.png';
-import blueDot from '@/assets/blue-dot.png';
-import CountdownTimer from './CountdownTimer';
+import { useState } from "react";
+import natoFrontline from "@/assets/screenshots/nato-frontline.jpg";
+import coastalRoads from "@/assets/screenshots/coastal-roads.jpg";
+import gameplay1 from "@/assets/gameplay-1.png";
+import worldMap from "@/assets/world-map.png";
+import CountdownTimer from "./CountdownTimer";
 
-const mapImages = [worldMap, gameplay1, gameplay2, gameplay3, gameplay4, gameplay5, gameplay6];
+interface HeroScene {
+  id: string;
+  label: string;
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+const HERO_SCENES: HeroScene[] = [
+  {
+    id: "nato",
+    label: "NATO Frontline",
+    src: natoFrontline,
+    alt: "War of Dots match with NATO corps unit counters clashing along a river canyon frontline",
+    width: 1024,
+    height: 576,
+  },
+  {
+    id: "coastal",
+    label: "Coastal Roads",
+    src: coastalRoads,
+    alt: "War of Dots coastal highway and town network under active Red and Blue frontline conflict",
+    width: 1024,
+    height: 576,
+  },
+  {
+    id: "river",
+    label: "River Crossing",
+    src: gameplay1,
+    alt: "War of Dots classic Red vs Blue unit battle along river bridges and highland ridges",
+    width: 1920,
+    height: 1080,
+  },
+  {
+    id: "world",
+    label: "World Map",
+    src: worldMap,
+    alt: "War of Dots full island theater map with mountains, forests, and winding rivers",
+    width: 1000,
+    height: 628,
+  },
+];
 
 const HeroSection = () => {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentImageIndex((prev) => (prev + 1) % mapImages.length);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const scene = HERO_SCENES[activeIndex];
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
-      {/* Background Map - Cycling Images */}
-      <div className="absolute inset-0">
-        {mapImages.map((img, index) => (
-          <img
-            key={index}
-            src={img}
-            alt="War of Dots Map"
-            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${index === currentImageIndex ? 'opacity-40' : 'opacity-0'
-              }`}
-          />
-        ))}
-        {/* Fog of War Overlay */}
-        <div className="fog-overlay absolute inset-0" />
-        {/* Dark gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-transparent to-background" />
-      </div>
-
-      {/* Floating Dots - Red Team */}
+    <section
+      aria-labelledby="hero-heading"
+      className="relative min-h-[78vh] min-h-[78dvh] md:min-h-[86vh] md:min-h-[86dvh] flex items-end overflow-hidden border-b-2 border-ink-border bg-surface-page"
+    >
       <img
-        src={redDot}
-        alt=""
-        className="absolute top-[20%] left-[10%] w-8 h-8 md:w-12 md:h-12 opacity-70 animate-float pointer-events-none"
-        aria-hidden="true"
-      />
-      <img
-        src={redDot}
-        alt=""
-        className="absolute top-[60%] left-[15%] w-6 h-6 md:w-10 md:h-10 opacity-50 animate-float-delayed pointer-events-none"
-        aria-hidden="true"
-      />
-      <img
-        src={redDot}
-        alt=""
-        className="absolute bottom-[25%] left-[8%] w-5 h-5 md:w-8 md:h-8 opacity-60 animate-float pointer-events-none"
-        aria-hidden="true"
+        src={scene.src}
+        alt={scene.alt}
+        width={scene.width}
+        height={scene.height}
+        loading="eager"
+        fetchPriority="high"
+        className="absolute inset-0 w-full h-full object-cover object-center block"
       />
 
-      {/* Floating Dots - Blue Team */}
-      <img
-        src={blueDot}
-        alt=""
-        className="absolute top-[25%] right-[12%] w-8 h-8 md:w-12 md:h-12 opacity-70 animate-float-delayed pointer-events-none"
-        aria-hidden="true"
-      />
-      <img
-        src={blueDot}
-        alt=""
-        className="absolute top-[55%] right-[10%] w-6 h-6 md:w-10 md:h-10 opacity-50 animate-float pointer-events-none"
-        aria-hidden="true"
-      />
-      <img
-        src={blueDot}
-        alt=""
-        className="absolute bottom-[30%] right-[15%] w-5 h-5 md:w-8 md:h-8 opacity-60 animate-float-delayed pointer-events-none"
-        aria-hidden="true"
-      />
+      <div className="hero-map-scrim absolute inset-0 pointer-events-none" />
 
-      {/* Content */}
-      <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
-        <div className="animate-fade-up">
-          <h1 className="font-military text-5xl sm:text-6xl md:text-8xl lg:text-7xl 2xl:text-9xl text-gradient-gold mb-4 drop-shadow-2xl">
-            WAR OF DOTS
-          </h1>
-          <p className="text-lg sm:text-xl md:text-2xl text-foreground/90 mb-2 uppercase tracking-[0.2em]">
-            Command. Conquer. Dominate.
-          </p>
-          <p className="text-sm md:text-base text-muted-foreground max-w-2xl mx-auto mb-8">
-            A strategic multiplayer game where every move matters
-          </p>
-        </div>
+      <div className="relative z-10 w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-40 pb-10 md:pb-14">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+          <div className="max-w-xl space-y-5">
+            <h1
+              id="hero-heading"
+              className="font-display font-bold text-5xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.1] text-ink uppercase text-balance"
+            >
+              War of Dots
+            </h1>
 
-        <div className="animate-fade-up delay-200">
-          <CountdownTimer />
-        </div>
+            <p className="text-lg sm:text-xl text-ink/90 leading-relaxed max-w-[44ch]">
+              Command infantry, tanks, and NATO counters along shifting frontlines, trade the war
+              stock exchange, and take every enemy capital.
+            </p>
 
-        <div className="animate-fade-up delay-400 mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-          <a
-            href="#about"
-            className="btn-war-gold px-8 py-3 rounded-md font-semibold uppercase tracking-wider inline-block"
+            <div className="pt-1">
+              <CountdownTimer />
+            </div>
+          </div>
+
+          {/* Ink-bordered tab strip styled after the in-game MARKET | MAP | NATIONS bar */}
+          <div
+            className="grid grid-cols-2 sm:inline-flex bg-surface-paper border-2 border-ink-border rounded-sm overflow-hidden w-full sm:w-auto lg:self-end"
+            role="tablist"
+            aria-label="Hero battleground views"
           >
-            Learn More
-          </a>
-          <a
-            href="#discord"
-            className="btn-war px-8 py-3 rounded-md text-foreground inline-block"
-          >
-            Join Discord
-          </a>
+            {HERO_SCENES.map((item, index) => {
+              const selected = index === activeIndex;
+              return (
+                <button
+                  type="button"
+                  key={item.id}
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setActiveIndex(index)}
+                  className={`px-3.5 py-2 min-h-[40px] text-xs font-bold uppercase tracking-wide border-ink-border ${
+                    index % 2 === 0 ? "border-r sm:border-r" : "sm:border-r"
+                  } ${index < 2 ? "border-b sm:border-b-0" : ""} sm:last:border-r-0 ${
+                    selected
+                      ? "bg-ink-border text-ink"
+                      : "bg-surface-paper text-ink-paper hover:bg-surface-paper-muted"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
